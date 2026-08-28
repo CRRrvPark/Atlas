@@ -32,6 +32,12 @@ yarn-error.log*
 .env
 .env.local
 .env.*.local
+atlas.env
+
+# Cloudflare tunnel credentials (office machine only)
+**/*cfargotunnel*
+**/.cloudflared/*.json
+cloudflared/*.json
 
 # vercel
 .vercel

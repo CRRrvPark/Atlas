@@ -33,6 +33,10 @@ describe("installable apps", () => {
     assert.match(blob, /\/api\/voice\/plan/);
     assert.match(blob, /park\.crr\.atlas\.voice/);
     assert.match(blob, /mobile-ios-mac/);
+    assert.match(blob, /desk\.crookedriverranchrv\.com/);
+    assert.match(blob, /X-Atlas-Device-Token/);
+    assert.match(blob, /deviceToken/);
+    assert.equal(/crookedriverranch\.com/.test(blob.replaceAll("crookedriverranchrv.com", "")), false);
   });
 
   it("desktop is a Tauri sidecar around the local desk, not a browser product", () => {
@@ -60,5 +64,27 @@ describe("installable apps", () => {
     assert.match(readme, /OAuth/);
     assert.match(readme, /live bench/i);
     assert.match(readme, /atlas\.env/);
+    assert.match(readme, /desk\.crookedriverranchrv\.com/);
+    assert.match(readme, /token:mint/);
+    assert.match(readme, /one\.dash\.cloudflare\.com/);
+    assert.match(readme, /CNAME/);
+    assert.match(readme, /not created/i);
+    assert.match(readme, /Access/);
+    assert.match(readme, /www\.crookedriverranchrv\.com/);
+  });
+
+  it("cloudflared config exposes only /api and every API route is guarded", () => {
+    const conf = read("cloudflared/config.yml");
+    assert.match(conf, /desk\.crookedriverranchrv\.com/);
+    assert.match(conf, /\/api\*/);
+    assert.match(conf, /http_status:401/);
+    assert.match(conf, /127\.0\.0\.1:3000/);
+    assert.doesNotMatch(conf, /^\s+hostname: www\./m);
+    const apiRoot = path.join(root, "src/app/api");
+    const routes = walk(apiRoot).filter((file) => file.endsWith("route.ts"));
+    assert.ok(routes.length >= 20);
+    for (const file of routes) {
+      assert.match(fs.readFileSync(file, "utf8"), /guarded/, file);
+    }
   });
 });

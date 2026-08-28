@@ -1,14 +1,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import { listBackups, writeBackup } from "@/lib/backup";
+import { guarded } from "@/lib/guard";
 
 export const runtime = "nodejs";
 
-export async function GET() {
+export const GET = guarded(async () => {
   return Response.json({ backups: listBackups() });
-}
+});
 
-export async function POST(request: Request) {
+export const POST = guarded(async (request) => {
   const dest = await writeBackup();
   const url = new URL(request.url);
   if (url.searchParams.get("download") === "1") {
@@ -21,4 +22,4 @@ export async function POST(request: Request) {
     });
   }
   return Response.json({ backup: path.basename(dest), backups: listBackups() });
-}
+});

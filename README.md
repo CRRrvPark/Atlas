@@ -65,16 +65,72 @@ Voice is the product on the phone. Source is `ios/AtlasVoice.xcodeproj`. Bundle 
 
 This Linux VM **cannot codesign an iOS `.ipa`**. A signed archive / TestFlight build needs the **mobile-ios-mac** pool (or any Mac with Xcode 16+ and a signing team).
 
-1. Install and run the Atlas **desktop** app on the office computer so the phone can reach it on the park LAN.
-2. On a Mac: open `ios/AtlasVoice.xcodeproj`.
-3. Signing & Capabilities → your Apple ID / team.
-4. Plug in the iPhone, trust the computer, Run.
-5. Settings → office URL, e.g. `http://192.168.1.50:3000`. Check office.
-6. If `XAI_API_KEY` is set on the office machine, tap Talk. If not, the app says live voice is blocked; text / Read Today still hit the desk.
+1. Install and run the Atlas **desktop** app on the office computer. The sidecar stays on `127.0.0.1`. The office PC must stay on for the phone.
+2. Mint a device token on that machine (see below).
+3. On a Mac: open `ios/AtlasVoice.xcodeproj`.
+4. Signing & Capabilities → your Apple ID / team.
+5. Plug in the iPhone, trust the computer, Run.
+6. Settings → office URL defaults to `https://desk.crookedriverranchrv.com`. Paste the device token. Check office.
+7. If `XAI_API_KEY` is set on the office machine, tap Talk. If not, the app says live voice is blocked; text / Read Today still hit the desk.
+
+LAN (`http://192.168.x.x:3000`) still works as a fallback while DNS is missing. The product path is the public hostname + device token, not Safari and not a PWA.
 
 Live speech uses the documented xAI path only: `wss://api.x.ai/v1/realtime`, model `grok-voice-think-fast-2.0`, tokens from office `POST /api/voice/token` (server calls `POST https://api.x.ai/v1/realtime/client_secrets`). The iPhone binary never contains `XAI_API_KEY`.
 
-Details: [`ios/README.md`](ios/README.md) and [`desktop/README.md`](desktop/README.md).
+Details: [`ios/README.md`](ios/README.md), [`desktop/README.md`](desktop/README.md), and [`cloudflared/README.md`](cloudflared/README.md).
+
+## Public API door (phone, not a website)
+
+Approved hostname: **`desk.crookedriverranchrv.com`**. That name **does not exist in DNS yet**. This VM cannot create it. Do not invent that the record is live.
+
+- Public surface is **`/api` only**. No desk UI, no marketing page, `noindex` on any HTML that leaks out (empty **401**).
+- Office Tauri stays local-first (`127.0.0.1` sidecar). The hostname is for the **iPhone**. Do not turn the desk into a website.
+- Guest marketing site **`www.crookedriverranchrv.com` stays untouched**. Do not deploy Atlas to Netlify. Do not use the HOA domain `crookedriverranch.com`.
+- Cloudflare Access is the **human/browser wall**. Installed apps send an Atlas **device token** (`X-Atlas-Device-Token` / `Authorization: Bearer`), not a browser cookie.
+- Park work identities only: rv-park Gmail + Zoho, conceptually. Those mailbox addresses are **not in this repo** — they are not invented. Personal Gmail `mathew.birchard25@gmail.com` is refused everywhere.
+
+### Mint a device token (office machine)
+
+```bash
+# Point at the same SQLite the desktop app uses:
+# macOS: ~/Library/Application Support/park.crr.atlas.desk/atlas.sqlite
+DATABASE_PATH="$HOME/Library/Application Support/park.crr.atlas.desk/atlas.sqlite" \
+  npm run token:mint -- --label "Matt iPhone" --identity iphone
+```
+
+`--identity` is one of: `iphone`, `desk`, `park-gmail`, `park-zoho`. The plaintext token is printed once. Paste it into the iPhone Settings field. The hash stays in local SQLite. Identity `desk` is for a later second desk.
+
+### Run the tunnel (office machine)
+
+1. Install `cloudflared` on the office computer.
+2. Do the Cloudflare Zero Trust clicks in [`cloudflared/README.md`](cloudflared/README.md). Paste `CLOUDFLARE_TUNNEL_TOKEN` into `atlas.env`.
+3. With Atlas desktop already running:
+
+```bash
+npm run tunnel
+```
+
+In-repo `cloudflared/config.yml` forwards **only** `/api` to `http://127.0.0.1:3000`. Everything else on that hostname is HTTP 401.
+
+### Exact dashboard clicks Matt still has to do
+
+These are **not done**. The record is not created. Access is not configured.
+
+**Cloudflare tunnel** — [one.dash.cloudflare.com](https://one.dash.cloudflare.com) → **Networks** → **Tunnels** → **Create a tunnel** → **Cloudflared** → name `atlas-office-desk` → **Save tunnel** → copy the connector **token** into office `atlas.env` as `CLOUDFLARE_TUNNEL_TOKEN` → **Public Hostname** → **Add**: subdomain `desk`, domain `crookedriverranchrv.com`, path `/api*`, type HTTP, URL `127.0.0.1:3000`.
+
+**DNS CNAME** — at whichever host already answers for `crookedriverranchrv.com` (do not change `www`):
+
+- **Netlify**: app.netlify.com → marketing site → **Domain management** → **DNS** → **Add record** → CNAME `desk` → `<TUNNEL_UUID>.cfargotunnel.com` (copy the target from the tunnel page; do not invent a UUID).
+- **Name.com**: name.com → `crookedriverranchrv.com` → **Manage** → **DNS Records** → **Add** → CNAME host `desk` → same tunnel target.
+
+If Cloudflare asks to change nameservers for the whole zone, **stop**.
+
+**Cloudflare Access** — Zero Trust → **Access** → **Applications** → **Add an application** → **Self-hosted**:
+
+1. `Atlas API` — domain `desk.crookedriverranchrv.com`, path `/api`, policy **Bypass** / Everyone (device token still required by Atlas).
+2. `Atlas human wall` — same hostname, no `/api` path, policy **Allow** park work identities only (when you have them), **Block** `mathew.birchard25@gmail.com`.
+
+A browser that reaches the hostname after Access still gets empty 401 HTML. That is the product.
 
 ## What is live
 
@@ -97,6 +153,8 @@ Details: [`ios/README.md`](ios/README.md) and [`desktop/README.md`](desktop/READ
 | Mail UI for **two park accounts only** (rv-park Gmail, Zoho) | UI live; inboxes **empty** |
 | Mail → task + attached **draft** (never sent) | Live as local filing |
 | Bench inbound `POST /api/bench/inbound`, callback registry, MCP-shaped stub | Adapter ready |
+| Device tokens for installed apps | Live to mint on the office machine; unused until the phone has one |
+| Public `/api` door + cloudflared config | Code live; **DNS/Access/tunnel not created** |
 | xAI / Grok speech-to-speech | **Blocked** without `XAI_API_KEY` on the office machine |
 
 ## What is blocked or later
@@ -107,6 +165,8 @@ Details: [`ios/README.md`](ios/README.md) and [`desktop/README.md`](desktop/READ
 - **Google Calendar rv-park overlay** — later. Calendar is local due dates + optional local events.
 - **xAI Voice** — documented at [Speech to Speech](https://docs.x.ai/developers/model-capabilities/audio/speech-to-speech). Live socket is `wss://api.x.ai/v1/realtime`, clients use ephemeral tokens from `POST https://api.x.ai/v1/realtime/client_secrets`, model pinned to **`grok-voice-think-fast-2.0`**. Gated on office `XAI_API_KEY`. Without a key, text still plans against local tasks and both apps say voice is blocked. No fake live conversation.
 - **Park bench** — there is no documented public HTTP API for an external app to message the Grok Bot park bench. Atlas ships the inbound webhook, outbound callback registry, and an MCP-shaped stub. Status: adapter ready, **no live bench link**. Every inbound job is logged. Does not claim Drew or specialists are connected.
+- **`desk.crookedriverranchrv.com` DNS** — CNAME is **not created**. Matt must add it at Netlify or Name.com. This repo will not claim the name resolves.
+- **Cloudflare tunnel + Access** — not configured until the dashboard clicks above. The office PC must stay on.
 - **iOS signing** — unsigned here. Signed iPhone archive needs the mobile-ios-mac pool.
 - **Occupancy, revenue, guest counts, uptime, live PMS** — not in this product. Guest context on a task is why they came plus site/dates. The pad is not the product.
 
@@ -121,6 +181,8 @@ See `.env.example`. Desktop reads `atlas.env` from the app data directory (table
 | `ATLAS_TZ` | No (defaults `America/Los_Angeles`) | Park-local clock |
 | `DATABASE_PATH` | No | SQLite path (desktop sets this in app data) |
 | `XAI_API_KEY` | For live voice only | Mints ephemeral tokens on the office machine; never sent to the iPhone binary |
+| `CLOUDFLARE_TUNNEL_TOKEN` | For the public `/api` door | Office `atlas.env` only. Never Netlify. Never the iPhone binary. |
+| `ATLAS_PUBLIC_HOST` | No | Defaults `desk.crookedriverranchrv.com` |
 | `ATLAS_BENCH_WEBHOOK_SECRET` | No | If set, inbound bench POSTs must send `X-Bench-Secret` |
 | `GOOGLE_OAUTH_*` / `ZOHO_OAUTH_*` | Documented only | Not wired |
 | `GOOGLE_CALENDAR_ID` | Documented only | Overlay later |

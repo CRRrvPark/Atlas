@@ -3,6 +3,23 @@ export const PARK_TZ = process.env.ATLAS_TZ || "America/Los_Angeles";
 
 export const PERSONAL_GMAIL_DENY = ["mathew.birchard25@gmail.com"];
 
+/** Approved public hostname. The DNS record does not exist yet. Not the HOA domain. */
+export const PUBLIC_DESK_HOST = process.env.ATLAS_PUBLIC_HOST || "desk.crookedriverranchrv.com";
+export const PUBLIC_DESK_URL = `https://${PUBLIC_DESK_HOST}`;
+
+/**
+ * Conceptual park-work identities for device tokens.
+ * Mailbox addresses for rv-park Gmail / Zoho are not in this repo — do not invent them.
+ */
+export const PARK_DEVICE_IDENTITIES = ["iphone", "desk", "park-gmail", "park-zoho"] as const;
+export type ParkDeviceIdentity = (typeof PARK_DEVICE_IDENTITIES)[number];
+
+export function containsPersonalGmail(value: string) {
+  const lower = value.trim().toLowerCase();
+  if (!lower) return false;
+  return PERSONAL_GMAIL_DENY.some((denied) => lower.includes(denied)) || lower.includes("mathew.birchard25");
+}
+
 export const PARK_MAIL_ACCOUNTS = [
   {
     id: "park-gmail",

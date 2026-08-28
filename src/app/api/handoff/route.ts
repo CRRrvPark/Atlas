@@ -1,16 +1,15 @@
+import { guarded } from "@/lib/guard";
 import { handoffBuckets, saveShiftNote } from "@/lib/handoff";
 
 export const runtime = "nodejs";
 
-export async function GET() {
+export const GET = guarded(async () => {
   return Response.json(handoffBuckets());
-}
+});
 
-export async function POST(request: Request) {
+export const POST = guarded(async (request) => {
   const body = await request.json();
   return Response.json({ note: saveShiftNote(String(body.body ?? "")), buckets: handoffBuckets() });
-}
+});
 
-export async function PUT(request: Request) {
-  return POST(request);
-}
+export const PUT = POST;

@@ -14,7 +14,7 @@ Tauri 2 wraps the existing Atlas web desk. On launch the app:
 4. Loads that local desk in a chrome-less portrait-first window (1080×1760, min 720×1100). OS window frame only — no browser chrome.
 5. Enables a login item / Launch Agent on macOS so the desk can come up with the machine.
 
-The iPhone talks to this same sidecar on the park LAN. That is why the sidecar binds all interfaces, not only localhost.
+The window always loads `127.0.0.1`. The sidecar also binds `0.0.0.0:3000` so a LAN fallback still works. The public hostname `desk.crookedriverranchrv.com` is for the **phone** (`/api` only) through cloudflared — not a website, not the marketing Netlify site. See `cloudflared/README.md`. The office PC must stay on.
 
 ## Build the installer (on the office OS)
 
@@ -55,6 +55,7 @@ Never put `XAI_API_KEY` in the iPhone app. On the office computer:
 ```
 ATLAS_TZ=America/Los_Angeles
 XAI_API_KEY=
+CLOUDFLARE_TUNNEL_TOKEN=
 ```
 
 Park Gmail / Zoho OAuth is still blocked. Live bench is still not linked. See the root README.

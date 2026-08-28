@@ -99,18 +99,21 @@ enum AtlasVoiceError: LocalizedError {
     case officeUnreachable
     case voiceBlocked(String)
     case tokenMissing
+    case deviceTokenRequired
     case socketFailed(String)
 
     var errorDescription: String? {
         switch self {
         case .badOfficeURL:
-            return "Set the office Atlas URL in Settings. It is the desk computer on the park LAN."
+            return "Set the office Atlas URL in Settings. Default is https://desk.crookedriverranchrv.com."
         case .officeUnreachable:
-            return "Cannot reach the office Atlas server. The desk computer must be running, and this phone must be on the same network."
+            return "Cannot reach the office Atlas server. The desk computer must be running, and the public DNS/tunnel or LAN path must work."
         case .voiceBlocked(let reason):
             return reason
         case .tokenMissing:
             return "The office server did not return an ephemeral token. Live Grok voice stays off."
+        case .deviceTokenRequired:
+            return "Set the Atlas device token in Settings. Mint it on the office computer with npm run token:mint. This is not a browser cookie."
         case .socketFailed(let detail):
             return detail
         }
@@ -120,5 +123,6 @@ enum AtlasVoiceError: LocalizedError {
 enum AtlasVoice {
     static let model = "grok-voice-think-fast-2.0"
     static let realtimeURL = "wss://api.x.ai/v1/realtime?model=grok-voice-think-fast-2.0"
+    static let publicOfficeURL = "https://desk.crookedriverranchrv.com"
     static let sampleRate = 24000
 }

@@ -8,7 +8,7 @@ struct SettingsScreen: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    Text("The phone talks to the office computer. The xAI key never ships in this app.")
+                    Text("The phone talks to the office computer over https://desk.crookedriverranchrv.com. The xAI key never ships in this app.")
                         .font(.system(size: 16))
                         .foregroundStyle(AtlasTheme.soft)
 
@@ -17,13 +17,29 @@ struct SettingsScreen: View {
                             .font(.system(size: 11, weight: .semibold))
                             .tracking(1.6)
                             .foregroundStyle(AtlasTheme.faint)
-                        TextField("http://192.168.1.50:3000", text: $talk.officeURLString)
+                        TextField(AtlasVoice.publicOfficeURL, text: $talk.officeURLString)
                             .textInputAutocapitalization(.never)
                             .keyboardType(.URL)
                             .autocorrectionDisabled()
                             .padding(14)
                             .background(AtlasTheme.card)
                             .clipShape(RoundedRectangle(cornerRadius: 16))
+                    }
+
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("DEVICE TOKEN")
+                            .font(.system(size: 11, weight: .semibold))
+                            .tracking(1.6)
+                            .foregroundStyle(AtlasTheme.faint)
+                        SecureField("atlas.… minted on the office computer", text: $talk.deviceToken)
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
+                            .padding(14)
+                            .background(AtlasTheme.card)
+                            .clipShape(RoundedRectangle(cornerRadius: 16))
+                        Text("Not a browser cookie. Mint with npm run token:mint on the office machine.")
+                            .font(.system(size: 13))
+                            .foregroundStyle(AtlasTheme.faint)
                     }
 
                     Button("Check office") {
@@ -72,7 +88,7 @@ struct SettingsScreen: View {
         VStack(alignment: .leading, spacing: 8) {
             Text("Park only. rv-park Gmail and Zoho drafts — never personal Gmail, never send.")
             Text("No live Grok Bot bench. Firefly stays source of truth for imported park history.")
-            Text("Live two-way voice needs XAI_API_KEY on the office Atlas server, plus this phone on the same LAN.")
+            Text("Live two-way voice needs XAI_API_KEY on the office Atlas server. The office PC must stay on. DNS and Cloudflare Access are still Matt dashboard clicks.")
         }
         .font(.system(size: 14))
         .foregroundStyle(AtlasTheme.soft)

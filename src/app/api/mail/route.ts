@@ -1,9 +1,10 @@
+import { guarded } from "@/lib/guard";
 import { fileMailFollowUp, listDrafts, mailAccounts, sendBlocked } from "@/lib/mail";
 import { PERSONAL_GMAIL_DENY } from "@/lib/park";
 
 export const runtime = "nodejs";
 
-export async function GET() {
+export const GET = guarded(async () => {
   return Response.json({
     accounts: mailAccounts(),
     messages: [],
@@ -12,9 +13,9 @@ export async function GET() {
     connected: false,
     note: "Park mail inboxes are empty until OAuth exists. This is not a live mailbox.",
   });
-}
+});
 
-export async function POST(request: Request) {
+export const POST = guarded(async (request) => {
   const body = await request.json();
   if (body.action === "send") return Response.json(sendBlocked(), { status: 409 });
   if (body.action === "file") {
@@ -25,4 +26,4 @@ export async function POST(request: Request) {
     }
   }
   return Response.json({ error: "Unknown action" }, { status: 400 });
-}
+});

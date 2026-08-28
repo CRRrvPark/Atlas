@@ -7,6 +7,9 @@ final class TalkModel: ObservableObject {
     @Published var officeURLString: String {
         didSet { UserDefaults.standard.set(officeURLString, forKey: Self.urlKey) }
     }
+    @Published var deviceToken: String {
+        didSet { UserDefaults.standard.set(deviceToken, forKey: Self.tokenKey) }
+    }
     @Published var phase: VoicePhase = .idle
     @Published var status: VoiceStatus?
     @Published var lines: [TranscriptLine] = []
@@ -18,9 +21,11 @@ final class TalkModel: ObservableObject {
     private var audio = AudioPipeline()
     private let speaker = AVSpeechSynthesizer()
     private static let urlKey = "atlas.officeURL"
+    private static let tokenKey = "atlas.deviceToken"
 
     init() {
-        officeURLString = UserDefaults.standard.string(forKey: Self.urlKey) ?? "http://192.168.1.50:3000"
+        officeURLString = UserDefaults.standard.string(forKey: Self.urlKey) ?? AtlasVoice.publicOfficeURL
+        deviceToken = UserDefaults.standard.string(forKey: Self.tokenKey) ?? ""
         lines = [
             TranscriptLine(
                 role: .system,
@@ -31,7 +36,7 @@ final class TalkModel: ObservableObject {
 
     var client: AtlasOfficeClient? {
         guard let url = try? OfficeURL.parse(officeURLString) else { return nil }
-        return AtlasOfficeClient(baseURL: url)
+        return AtlasOfficeClient(baseURL: url, deviceToken: deviceToken)
     }
 
     func refreshStatus() async {

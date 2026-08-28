@@ -1,8 +1,10 @@
 import type { ConnectionStatus } from "./types";
-import { VOICE_MODEL } from "./park";
+import { countActiveDeviceTokens } from "./devices";
+import { PUBLIC_DESK_HOST, VOICE_MODEL } from "./park";
 
 export function connectionStatuses(): ConnectionStatus[] {
   const voiceReady = Boolean(process.env.XAI_API_KEY);
+  const devices = countActiveDeviceTokens();
   return [
     {
       id: "park-gmail",
@@ -41,6 +43,21 @@ export function connectionStatuses(): ConnectionStatus[] {
       label: "Local SQLite",
       detail: "Desk data lives on this machine. Network can die; the office computer keeps working.",
       state: "live",
+    },
+    {
+      id: "public-door",
+      label: `Public API door (${PUBLIC_DESK_HOST})`,
+      detail: "Approved hostname. DNS CNAME is not created from this repo. Cloudflare tunnel + Access still need dashboard clicks. Public surface is /api only — no desk UI, no marketing page. www.crookedriverranchrv.com is untouched.",
+      state: "blocked",
+    },
+    {
+      id: "device-tokens",
+      label: "Atlas device tokens",
+      detail:
+        devices > 0
+          ? `${devices} active device token(s). Phone uses a device token, not a browser cookie. Mint another with npm run token:mint on this machine.`
+          : "None minted yet. On this office machine: npm run token:mint -- --label \"Matt iPhone\" --identity iphone",
+      state: devices > 0 ? "live" : "blocked",
     },
   ];
 }

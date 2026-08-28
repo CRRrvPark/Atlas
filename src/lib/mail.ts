@@ -1,4 +1,4 @@
-import { PARK_MAIL_ACCOUNTS, PERSONAL_GMAIL_DENY } from "./park";
+import { PARK_MAIL_ACCOUNTS, containsPersonalGmail } from "./park";
 import type { MailAccount, MailDraft } from "./types";
 import { getDb } from "./db";
 import { nowISO } from "./dates";
@@ -22,8 +22,7 @@ export function assertParkMailAccount(accountId: string) {
 }
 
 export function assertNotPersonal(address: string) {
-  const lower = address.trim().toLowerCase();
-  if (PERSONAL_GMAIL_DENY.includes(lower) || lower.includes("mathew.birchard25")) {
+  if (containsPersonalGmail(address)) {
     throw new Error("Personal Gmail is not allowed in Atlas.");
   }
 }

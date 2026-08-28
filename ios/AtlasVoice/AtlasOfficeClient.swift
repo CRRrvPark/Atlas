@@ -3,6 +3,7 @@ import Foundation
 /// Talks to the office Atlas machine. The xAI API key never leaves that server.
 struct AtlasOfficeClient {
     var baseURL: URL
+    var deviceToken: String
 
     func status() async throws -> VoiceStatus {
         let (data, response) = try await get(path: "/api/voice/status")
@@ -40,6 +41,7 @@ struct AtlasOfficeClient {
     private func get(path: String) async throws -> (Data, URLResponse) {
         var request = URLRequest(url: try url(path))
         request.timeoutInterval = 12
+        applyDeviceToken(&request)
         return try await URLSession.shared.data(for: request)
     }
 
@@ -49,7 +51,15 @@ struct AtlasOfficeClient {
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.timeoutInterval = 20
         request.httpBody = try JSONSerialization.data(withJSONObject: body)
+        applyDeviceToken(&request)
         return try await URLSession.shared.data(for: request)
+    }
+
+    private func applyDeviceToken(_ request: inout URLRequest) {
+        let token = deviceToken.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !token.isEmpty else { return }
+        request.setValue(token, forHTTPHeaderField: "X-Atlas-Device-Token")
+        request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
     }
 
     private func url(_ path: String) throws -> URL {
@@ -61,6 +71,12 @@ struct AtlasOfficeClient {
         guard let http = response as? HTTPURLResponse else { return }
         if (200 ... 299).contains(http.statusCode) { return }
         if http.statusCode == 409 { return }
+        if http.statusCode == 401 {
+            throw AtlasVoiceError.deviceTokenRequired
+        }
+        if http.statusCode == 403 {
+            throw AtlasVoiceError.officeUnreachable
+        }
         throw AtlasVoiceError.officeUnreachable
     }
 }
