@@ -45,3 +45,9 @@ next-env.d.ts
 /data/*.db-wal
 /data/*.db-shm
 /data/backups/*.db
+
+# Tauri / desktop sidecar (generated)
+/src-tauri/target
+/src-tauri/gen
+/src-tauri/resources/office/*
+!/src-tauri/resources/office/.gitkeep
