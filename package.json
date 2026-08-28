@@ -1,0 +1,41 @@
+{
+  "name": "atlas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CRR Park Office — local desk software for Crooked River Ranch RV Park",
+  "scripts": {
+    "dev": "next dev --hostname 0.0.0.0",
+    "build": "next build",
+    "start": "next start --hostname 0.0.0.0",
+    "lint": "eslint",
+    "test": "tsx --test test/dates.test.ts test/office.test.ts test/apps.test.ts test/door.test.ts",
+    "desktop": "tauri dev",
+    "desktop:prepare": "node scripts/prepare-desktop.mjs",
+    "desktop:build": "tauri build",
+    "desktop:package": "node scripts/package-desktop.mjs",
+    "token:mint": "tsx scripts/mint-device-token.ts",
+    "tunnel": "node scripts/run-tunnel.mjs"
+  },
+  "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "better-sqlite3": "^12.4.1",
+    "next": "16.3.3",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.3.3",
+    "tailwindcss": "^4",
+    "@tauri-apps/cli": "^2.8.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,282 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AA00010100000000000001 /* AtlasVoiceApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00020100000000000001 /* AtlasVoiceApp.swift */; };
+		AA00010200000000000001 /* TalkScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00020200000000000001 /* TalkScreen.swift */; };
+		AA00010300000000000001 /* SettingsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00020300000000000001 /* SettingsScreen.swift */; };
+		AA00010400000000000001 /* TalkModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00020400000000000001 /* TalkModel.swift */; };
+		AA00010500000000000001 /* AtlasOfficeClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00020500000000000001 /* AtlasOfficeClient.swift */; };
+		AA00010600000000000001 /* RealtimeSocket.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00020600000000000001 /* RealtimeSocket.swift */; };
+		AA00010700000000000001 /* AudioPipeline.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00020700000000000001 /* AudioPipeline.swift */; };
+		AA00010800000000000001 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00020800000000000001 /* Models.swift */; };
+		AA00010900000000000001 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA00020900000000000001 /* Theme.swift */; };
+		AA00010A00000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA00020A00000000000001 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		AA00020000000000000001 /* AtlasVoice.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AtlasVoice.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA00020100000000000001 /* AtlasVoiceApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AtlasVoiceApp.swift; sourceTree = "<group>"; };
+		AA00020200000000000001 /* TalkScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TalkScreen.swift; sourceTree = "<group>"; };
+		AA00020300000000000001 /* SettingsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsScreen.swift; sourceTree = "<group>"; };
+		AA00020400000000000001 /* TalkModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TalkModel.swift; sourceTree = "<group>"; };
+		AA00020500000000000001 /* AtlasOfficeClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AtlasOfficeClient.swift; sourceTree = "<group>"; };
+		AA00020600000000000001 /* RealtimeSocket.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RealtimeSocket.swift; sourceTree = "<group>"; };
+		AA00020700000000000001 /* AudioPipeline.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPipeline.swift; sourceTree = "<group>"; };
+		AA00020800000000000001 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		AA00020900000000000001 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		AA00020A00000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		AA00020B00000000000001 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AA00030100000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AA00040100000000000001 = {
+			isa = PBXGroup;
+			children = (
+				AA00040200000000000001 /* AtlasVoice */,
+				AA00040300000000000001 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AA00040200000000000001 /* AtlasVoice */ = {
+			isa = PBXGroup;
+			children = (
+				AA00020100000000000001 /* AtlasVoiceApp.swift */,
+				AA00020200000000000001 /* TalkScreen.swift */,
+				AA00020300000000000001 /* SettingsScreen.swift */,
+				AA00020400000000000001 /* TalkModel.swift */,
+				AA00020500000000000001 /* AtlasOfficeClient.swift */,
+				AA00020600000000000001 /* RealtimeSocket.swift */,
+				AA00020700000000000001 /* AudioPipeline.swift */,
+				AA00020800000000000001 /* Models.swift */,
+				AA00020900000000000001 /* Theme.swift */,
+				AA00020A00000000000001 /* Assets.xcassets */,
+				AA00020B00000000000001 /* Info.plist */,
+			);
+			path = AtlasVoice;
+			sourceTree = "<group>";
+		};
+		AA00040300000000000001 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AA00020000000000000001 /* AtlasVoice.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AA00050100000000000001 /* AtlasVoice */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA00070100000000000001 /* Build configuration list for PBXNativeTarget "AtlasVoice" */;
+			buildPhases = (
+				AA00060100000000000001 /* Sources */,
+				AA00030100000000000001 /* Frameworks */,
+				AA00060200000000000001 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AtlasVoice;
+			productName = AtlasVoice;
+			productReference = AA00020000000000000001 /* AtlasVoice.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AA00080100000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					AA00050100000000000001 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = AA00070200000000000001 /* Build configuration list for PBXProject "AtlasVoice" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = AA00040100000000000001;
+			productRefGroup = AA00040300000000000001 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AA00050100000000000001 /* AtlasVoice */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AA00060200000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA00010A00000000000001 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AA00060100000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA00010100000000000001 /* AtlasVoiceApp.swift in Sources */,
+				AA00010200000000000001 /* TalkScreen.swift in Sources */,
+				AA00010300000000000001 /* SettingsScreen.swift in Sources */,
+				AA00010400000000000001 /* TalkModel.swift in Sources */,
+				AA00010500000000000001 /* AtlasOfficeClient.swift in Sources */,
+				AA00010600000000000001 /* RealtimeSocket.swift in Sources */,
+				AA00010700000000000001 /* AudioPipeline.swift in Sources */,
+				AA00010800000000000001 /* Models.swift in Sources */,
+				AA00010900000000000001 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		AA00090100000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		AA00090200000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		AA00090300000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AtlasVoice/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Atlas;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = park.crr.atlas.voice;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		AA00090400000000000001 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = AtlasVoice/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = Atlas;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = park.crr.atlas.voice;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AA00070100000000000001 /* Build configuration list for PBXNativeTarget "AtlasVoice" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA00090300000000000001 /* Debug */,
+				AA00090400000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA00070200000000000001 /* Build configuration list for PBXProject "AtlasVoice" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA00090100000000000001 /* Debug */,
+				AA00090200000000000001 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = AA00080100000000000001 /* Project object */;
+}

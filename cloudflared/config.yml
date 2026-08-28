@@ -1,0 +1,21 @@
+# Atlas office tunnel — copy to the office machine. Do not commit credentials.
+# Public hostname (approved, DNS record is NOT created yet):
+#   desk.crookedriverranchrv.com
+# Not the HOA domain crookedriverranch.com.
+# Not www.crookedriverranchrv.com (guest marketing site — do not deploy Atlas there).
+#
+# Replace TUNNEL_UUID after Matt creates the tunnel in Cloudflare Zero Trust.
+# credentials-file stays on the office computer only.
+
+tunnel: TUNNEL_UUID
+credentials-file: /etc/cloudflared/TUNNEL_UUID.json
+
+ingress:
+  # Phone / installed apps: /api only. Device token is required by Atlas.
+  - hostname: desk.crookedriverranchrv.com
+    path: /api*
+    service: http://127.0.0.1:3000
+  # Anything else on this hostname — no desk UI, no marketing page.
+  - hostname: desk.crookedriverranchrv.com
+    service: http_status:401
+  - service: http_status:404

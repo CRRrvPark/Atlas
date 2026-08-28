@@ -1,0 +1,59 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env (keep .env.example)
+.env
+.env.local
+.env.*.local
+atlas.env
+
+# Cloudflare tunnel credentials (office machine only)
+**/*cfargotunnel*
+**/.cloudflared/*.json
+cloudflared/*.json
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# local office database
+/data/*.db
+/data/*.db-wal
+/data/*.db-shm
+/data/backups/*.db
+
+# Tauri / desktop sidecar (generated)
+/src-tauri/target
+/src-tauri/gen
+/src-tauri/resources/office/*
+!/src-tauri/resources/office/.gitkeep

@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f3eee4;
+  --paper-deep: #e7dfd0;
+  --card: #faf6ee;
+  --ink: #1c1914;
+  --ink-soft: #5c564c;
+  --ink-faint: #8a8276;
+  --rule: #d9cfc0;
+  --sage: #3e5347;
+  --sage-mid: #5a7262;
+  --brass: #a48442;
+  --clay: #8f4336;
+  --waiting: #6d5a3c;
+  --shadow: 0 18px 40px rgba(28, 25, 20, 0.08);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-rule: var(--rule);
+  --color-sage: var(--sage);
+  --color-brass: var(--brass);
+  --color-clay: var(--clay);
+  --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-newsreader);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  background-image:
+    radial-gradient(1200px 800px at 50% -10%, rgba(164, 132, 66, 0.08), transparent 50%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 28%);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(62, 83, 71, 0.18);
+}
+
+.serif {
+  font-family: var(--font-serif), "Times New Roman", serif;
+}
+
+.desk-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(92, 86, 76, 0.25) transparent;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+  main {
+    padding: 0 !important;
+  }
+}
