@@ -43,6 +43,7 @@ describe("installable apps", () => {
     assert.match(conf, /park\.crr\.atlas\.desk/);
     assert.match(conf, /1080/);
     assert.match(conf, /1760/);
+    assert.doesNotMatch(conf, /appimage/);
     const rust = read("src-tauri/src/office.rs");
     assert.match(rust, /DATABASE_PATH/);
     assert.match(rust, /0\.0\.0\.0/);

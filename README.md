@@ -29,7 +29,7 @@ Installers land under `src-tauri/target/release/bundle/`:
 | --- | --- |
 | macOS | `.dmg` / `.app` — drag Atlas into Applications. Optional: keep in Login Items so the portrait monitor comes up with the desk. The build also enables a Launch Agent. |
 | Windows | `.msi` / `.exe` from the same command |
-| Linux | `.deb` / AppImage (this environment can produce these) |
+| Linux | `.deb` (this environment produced `Atlas_0.1.0_amd64.deb`). AppImage is skipped — linuxdeploy/FUSE is unreliable here. |
 
 Then double-click **Atlas**. The first window is the portrait desk. There is no browser chrome.
 

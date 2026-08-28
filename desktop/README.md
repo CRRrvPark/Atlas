@@ -29,7 +29,7 @@ Or `npm run desktop:package` — same build, then prints the paths under `src-ta
 | --- | --- |
 | macOS | `.app` / `.dmg` |
 | Windows | `.msi` / `.exe` |
-| Linux | `.deb` / AppImage |
+| Linux | `.deb` / `.rpm` (AppImage is not built — linuxdeploy/FUSE failed on this VM) |
 
 Native pieces (`better-sqlite3`, WebView, codesign) match the machine that runs `desktop:build`. Build Mac on a Mac. This Linux VM can produce a Linux package only.
 
