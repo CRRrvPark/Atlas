@@ -47,7 +47,6 @@ export function parseCapture(input: string, now?: Date): CaptureDraft {
   const site = text.match(/\b(?:site|pad|space|#)\s*([a-z0-9-]{1,8})\b/i);
   if (site) {
     draft.site = site[1].toUpperCase();
-    text = strip(text, [site[0]]);
   }
 
   const why = text.match(/\bwhy:\s*(.+)$/i);

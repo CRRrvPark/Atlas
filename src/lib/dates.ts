@@ -56,8 +56,12 @@ export function isDateOnly(value: string) {
 }
 
 export function dayKey(value: string | Date) {
+  if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}/.test(value)) {
+    return value.slice(0, 10);
+  }
   const d = typeof value === "string" ? new Date(value) : value;
   if (Number.isNaN(d.getTime())) return "";
+  applyParkTz();
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
@@ -73,8 +77,14 @@ export function isAfterDay(value: string, vs = nowDate()) {
   return dayKey(value) > dayKey(vs);
 }
 
+export function parkDateFromStamp(value: string) {
+  const key = dayKey(value);
+  const [year, month, day] = key.split("-").map(Number);
+  return new Date(year, month - 1, day);
+}
+
 export function formatDay(value: string | Date, opts?: { weekday?: boolean }) {
-  const d = typeof value === "string" ? new Date(value) : value;
+  const d = typeof value === "string" ? parkDateFromStamp(value) : value;
   if (Number.isNaN(d.getTime())) return "";
   return d.toLocaleDateString("en-US", {
     weekday: opts?.weekday === false ? undefined : "short",
@@ -84,9 +94,14 @@ export function formatDay(value: string | Date, opts?: { weekday?: boolean }) {
 }
 
 export function formatTime(value: string) {
-  const d = new Date(value);
-  if (Number.isNaN(d.getTime()) || isDateOnly(value)) return "";
-  return d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  if (isDateOnly(value)) return "";
+  const match = value.match(/T(\d{2}):(\d{2})/);
+  if (!match) return "";
+  const hours = Number(match[1]);
+  const minutes = match[2];
+  const mer = hours >= 12 ? "PM" : "AM";
+  const h12 = hours % 12 || 12;
+  return `${h12}:${minutes} ${mer}`;
 }
 
 export function formatWhen(value: string | null) {

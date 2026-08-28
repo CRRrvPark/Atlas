@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { greeting } from "@/lib/dates";
 import { PARK_NAME } from "@/lib/park";
 import { OfficeProvider, useOffice } from "./OfficeProvider";
 import { Card, cx, Input } from "./ui";
@@ -21,22 +20,16 @@ const NAV = [
   { href: "/connections", label: "Connect" },
 ];
 
-function Clock() {
-  const [now, setNow] = useState("");
-  useEffect(() => {
-    const tick = () =>
-      setNow(
-        new Date().toLocaleString("en-US", {
-          weekday: "short",
-          hour: "numeric",
-          minute: "2-digit",
-        }),
-      );
-    tick();
-    const id = window.setInterval(tick, 15000);
-    return () => window.clearInterval(id);
-  }, []);
-  return <span className="text-[13px] tracking-wide text-ink-soft">{now}</span>;
+function ParkClock() {
+  return (
+    <span suppressHydrationWarning className="text-[13px] tracking-wide text-ink-soft">
+      {new Date().toLocaleString("en-US", {
+        weekday: "short",
+        hour: "numeric",
+        minute: "2-digit",
+      })}
+    </span>
+  );
 }
 
 function CaptureBar() {
@@ -245,11 +238,11 @@ function ShellInner({ children }: { children: React.ReactNode }) {
       <header className="no-print mb-5 flex items-end justify-between gap-3">
         <div>
           <p className="text-[12px] uppercase tracking-[0.22em] text-ink-faint">Atlas</p>
-          <h1 className="serif text-[34px] leading-none text-ink">{greeting()}.</h1>
+          <h1 className="serif text-[34px] leading-none text-ink">The desk.</h1>
           <p className="mt-1 text-[14px] text-ink-soft">{PARK_NAME} · park desk only</p>
         </div>
         <div className="text-right">
-          <Clock />
+          <ParkClock />
           <p className="mt-1 text-[12px] text-ink-faint">Ctrl/⌘K · C to capture</p>
         </div>
       </header>
